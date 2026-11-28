@@ -11,6 +11,7 @@ from graph_api.model import (
     NodeHasEdgesError,
     NodeNotFoundError,
 )
+from graph_api.plugin import DataSourcePlugin, VisualizerPlugin
 
 __all__ = [
     "AttributeValue",
@@ -22,4 +23,6 @@ __all__ = [
     "NodeNotFoundError",
     "EdgeNotFoundError",
     "NodeHasEdgesError",
+    "DataSourcePlugin",
+    "VisualizerPlugin",
 ]
