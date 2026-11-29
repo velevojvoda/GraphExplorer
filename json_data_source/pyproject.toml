@@ -12,6 +12,5 @@ dependencies = ["graph-explorer-api"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
-# Otkomentarisati kada klasa plugina bude napravljena:
-# [project.entry-points."graph_explorer.data_sources"]
-# json = "json_data_source.plugin:JsonDataSource"
+[project.entry-points."graph_explorer.data_sources"]
+json = "json_data_source.plugin:JsonDataSource"

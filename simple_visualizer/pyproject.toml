@@ -12,5 +12,5 @@ dependencies = ["graph-explorer-api"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
-# [project.entry-points."graph_explorer.visualizers"]
-# simple = "simple_visualizer.plugin:SimpleVisualizer"
+[project.entry-points."graph_explorer.visualizers"]
+simple = "simple_visualizer.plugin:SimpleVisualizer"
