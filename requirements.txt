@@ -1,2 +1,12 @@
 Django>=5.0,<6
 pytest>=8
+
+Django>=5.0,<6
+pytest>=8
+
+-e ./api
+-e ./platform
+-e ./json_data_source
+-e ./xml_data_source
+-e ./simple_visualizer
+-e ./block_visualizer
