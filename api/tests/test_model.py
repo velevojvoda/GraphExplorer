@@ -94,3 +94,10 @@ def test_clear():
     g = make_graph()
     g.clear()
     assert g.nodes == [] and g.edges == []
+
+@pytest.mark.parametrize("value", [True, False])
+def test_bool_rejected(value):
+    with pytest.raises(TypeError):
+        Node("x", {"Active": value})
+    with pytest.raises(TypeError):
+        make_graph().update_node("1", {"Active": value})
