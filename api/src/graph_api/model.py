@@ -26,12 +26,12 @@ class NodeHasEdgesError(GraphError):
 
 AttributeValue = Union[int, float, str, date]
 
-__ALLOWED_TYPES = (int, float, str, date)
+_ALLOWED_TYPES = (int, float, str, date)
 
 def _check_attributes(attributes: dict[str, AttributeValue]):
     """Raise TypeError if any attribute value is not an allowed type."""
     for name, value in attributes.items():
-        if not isinstance(value, __ALLOWED_TYPES):
+        if isinstance(value, bool) or not isinstance(value, _ALLOWED_TYPES):
             raise TypeError(f"Attribute '{name}' has unsupported type {type(value).__name__}; "
                 f"allowed types are int, float, str and date")
 
