@@ -34,8 +34,8 @@ The platform and all plugins depend on `api`. The Django application uses the pl
 ## Installation
 
 ```bash
-git clone https://github.com/velevojvoda/GraphDrawer.git
-cd GraphDrawer
+git clone https://github.com/velevojvoda/GraphExplorer.git
+cd GraphExplorer
 ```
 
 Create and activate a virtual environment:
