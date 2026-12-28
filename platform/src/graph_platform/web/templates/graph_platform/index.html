@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GraphExplorer</title>
+    <link rel="stylesheet" href="{% static 'graph_platform/style.css' %}">
+    <script src="{% static 'graph_platform/page.js' %}" defer></script>
+</head>
+<body>
+<header class="toolbar">
+    <h1>GraphExplorer</h1>
+
+    <form method="post" action="{% url 'graph_platform:load_graph' %}">
+        {% csrf_token %}
+        <input type="hidden" name="visualizer" value="{{ visualizer_id }}">
+        <label>Data source
+            <select name="data_source" id="data-source">
+                {% for source in data_sources %}
+                <option value="{{ source.id }}" {% if source.selected %}selected{% endif %}>{{ source.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% for source in data_sources %}
+        <fieldset data-source="{{ source.id }}" {% if not source.selected %}hidden disabled{% endif %}>
+            {% for parameter in source.parameters %}
+            <label>{{ parameter.label }}
+                <input name="{{ parameter.field }}" value="{{ parameter.value }}" required>
+            </label>
+            {% endfor %}
+        </fieldset>
+        {% endfor %}
+        <button class="primary">Load graph</button>
+    </form>
+</header>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<main>
+    <section class="panel tree">
+        <header><h2>Tree View</h2></header>
+        <div id="tree-view" class="content">
+            <p class="hint">{% if graph_html %}Tree View is not ready yet.{% else %}Load a graph to see its tree.{% endif %}</p>
+        </div>
+    </section>
+
+    <section class="panel bird">
+        <header><h2>Bird View</h2></header>
+        <div id="bird-view" class="content">
+            <p class="hint">{% if graph_html %}Bird View is not ready yet.{% else %}Load a graph to see all of it.{% endif %}</p>
+        </div>
+    </section>
+
+    <section class="panel main">
+        <header>
+            <h2>Main View</h2>
+            <form method="get" action="{% url 'graph_platform:index' %}">
+                <label>Visualizer
+                    <select name="visualizer" id="visualizer">
+                        {% for visualizer in visualizers %}
+                        <option value="{{ visualizer.id }}" {% if visualizer.selected %}selected{% endif %}>{{ visualizer.name }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <noscript><button>Show</button></noscript>
+            </form>
+        </header>
+        <div id="main-view" class="content">
+            {% if graph_html %}{{ graph_html|safe }}{% elif not error %}<p class="hint">Load a graph to see it here.</p>{% endif %}
+        </div>
+    </section>
+
+    <details class="terminal" id="terminal-panel" open>
+        <summary>Terminal</summary>
+        <div id="terminal">The terminal is not ready yet.</div>
+    </details>
+</main>
+</body>
+</html>
