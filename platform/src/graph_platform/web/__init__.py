@@ -1,0 +1,1 @@
+"""Django web page of the platform. Only this package depends on Django."""

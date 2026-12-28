@@ -1,0 +1,101 @@
+"""Views of the web page. They only pass data between the page and the platform."""
+
+import logging
+from urllib.parse import urlencode
+
+from django.apps import apps
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_GET, require_POST
+
+logger = logging.getLogger(__name__)
+
+PARAMETER_PREFIX = "param-"
+
+@require_GET
+def index(request):
+    """Show the page with the loaded graph, drawn by the chosen visualizer."""
+    return _page(request, visualizer_id=request.GET.get("visualizer", ""))
+
+
+@require_POST
+def load_graph(request):
+    """Load a graph with the chosen data source, then show the page."""
+    data_source_id = request.POST.get("data_source", "")
+    visualizer_id = request.POST.get("visualizer", "")
+    params = {
+        name.removeprefix(PARAMETER_PREFIX): value.strip()
+        for name, value in request.POST.items()
+        if name.startswith(PARAMETER_PREFIX) and value.strip()
+    }
+    try:
+        _platform().load_graph(data_source_id, **params)
+    except Exception as error:  # a plugin may raise any error
+        logger.exception("Loading with data source '%s' failed", data_source_id)
+        return _page(
+            request,
+            visualizer_id=visualizer_id,
+            data_source_id=data_source_id,
+            params=params,
+            error=f"The graph could not be loaded. {error}",
+        )
+    return redirect(f"{reverse('graph_platform:index')}?{urlencode({'visualizer': visualizer_id})}")
+
+
+def _platform():
+    """Return the platform created when the server started."""
+    return apps.get_app_config("graph_platform").platform
+
+
+def _page(request, visualizer_id, data_source_id="", params=None, error=""):
+    """Return the whole page. The status is 400 if there is an error to show."""
+    platform = _platform()
+    if not visualizer_id and platform.visualizers:
+        visualizer_id = platform.visualizers[0].identifier()
+    if not data_source_id and platform.data_sources:
+        data_source_id = platform.data_sources[0].identifier()
+
+    graph_html = ""
+    if platform.graph is not None:
+        try:
+            graph_html = platform.render(visualizer_id)
+        except Exception as render_error:  # a plugin may raise any error
+            logger.exception("Rendering with visualizer '%s' failed", visualizer_id)
+            error = error or f"The graph could not be drawn. {render_error}"
+
+    context = {
+        "data_sources": _data_source_choices(platform, data_source_id, params or {}),
+        "visualizers": [
+            {
+                "id": plugin.identifier(),
+                "name": plugin.name(),
+                "selected": plugin.identifier() == visualizer_id,
+            }
+            for plugin in platform.visualizers
+        ],
+        "visualizer_id": visualizer_id,
+        "graph_html": graph_html,
+        "error": error,
+    }
+    return render(request, "graph_platform/index.html", context, status=400 if error else 200)
+
+
+def _data_source_choices(platform, selected_id, params):
+    """Return the data sources for the form, with the values the user already entered."""
+    choices = []
+    for plugin in platform.data_sources:
+        selected = plugin.identifier() == selected_id
+        choices.append({
+            "id": plugin.identifier(),
+            "name": plugin.name(),
+            "selected": selected,
+            "parameters": [
+                {
+                    "field": PARAMETER_PREFIX + name,
+                    "label": name.replace("_", " ").capitalize(),
+                    "value": params.get(name, "") if selected else "",
+                }
+                for name in plugin.parameters()
+            ],
+        })
+    return choices
