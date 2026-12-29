@@ -7,8 +7,7 @@ calls them, so the tests do not depend on any real plugin.
 import pytest
 
 from graph_api import DataSourcePlugin, Edge, Graph, Node, VisualizerPlugin
-from graph_platform import GraphNotLoadedError, Platform, PluginNotFoundError
-
+from graph_platform import GraphNotLoadedError, Platform, PluginNotFoundError, WorkspaceNotFoundError
 
 def sample_graph():
     g = Graph()
@@ -117,7 +116,7 @@ def test_load_graph_not_returning_graph_raises(visualizer):
     assert platform.graph is None
 
 
-def test_new_load_replaces_graph(visualizer):
+def test_new_load_makes_its_graph_active(visualizer):
     first, second = StubDataSource("first"), StubDataSource("second", graph=Graph())
     platform = Platform([first, second], [visualizer])
     platform.load_graph("first", file_path="a.json")
@@ -156,3 +155,82 @@ def test_same_graph_can_be_drawn_by_every_visualizer(data_source):
     assert platform.render("simple").startswith("<p>simple:")
     assert platform.render("block").startswith("<p>block:")
     assert simple.received == block.received == [data_source.graph]
+
+def workspace_ids(platform):
+    return [w.id for w in platform.workspaces]
+
+
+@pytest.fixture
+def three_workspaces(platform):
+    """A platform with three open workspaces; the last one is active."""
+    for name in ("a.json", "b.json", "c.json"):
+        platform.load_graph("stub", file_path=name)
+    return platform
+
+
+def test_every_load_opens_new_active_workspace(three_workspaces):
+    assert workspace_ids(three_workspaces) == [1, 2, 3]
+    assert three_workspaces.active_workspace.id == 3
+
+
+def test_failed_load_does_not_open_workspace(platform):
+    with pytest.raises(ValueError):
+        platform.load_graph("stub")
+    assert platform.workspaces == []
+    assert platform.active_workspace is None
+
+
+@pytest.mark.parametrize(
+    "parameters, params, expected",
+    [
+        (["file_path"], {"file_path": "folder/data.json"}, "data.json"),
+        (["file_path"], {"file_path": ""}, "Stub data source"),
+        ([], {}, "Stub data source"),
+    ],
+)
+def test_workspace_name(visualizer, parameters, params, expected):
+    platform = Platform([StubDataSource(parameters=parameters)], [visualizer])
+    platform.load_graph("stub", **params)
+    assert platform.active_workspace.name == expected
+
+
+def test_render_draws_only_nodes_that_match_queries(platform, visualizer):
+    platform.load_graph("stub", file_path="data.json")
+    platform.active_workspace.search("anja")
+    assert platform.render("stub") == "<p>stub: 1 nodes, 0 edges</p>"
+    assert len(platform.graph.nodes) == 2
+
+
+def test_workspaces_keep_their_own_queries(three_workspaces):
+    three_workspaces.active_workspace.search("anja")
+    three_workspaces.select_workspace(1)
+    assert three_workspaces.active_workspace.queries == []
+    three_workspaces.select_workspace(3)
+    assert len(three_workspaces.active_workspace.queries) == 1
+
+
+@pytest.mark.parametrize("closed, active", [(1, 3), (3, 2)])
+def test_close_workspace(three_workspaces, closed, active):
+    three_workspaces.close_workspace(closed)
+    assert closed not in workspace_ids(three_workspaces)
+    assert three_workspaces.active_workspace.id == active
+
+
+def test_close_last_workspace(platform):
+    platform.load_graph("stub", file_path="data.json")
+    platform.close_workspace(1)
+    assert platform.active_workspace is None and platform.graph is None
+
+
+def test_id_of_closed_workspace_is_not_used_again(platform):
+    platform.load_graph("stub", file_path="a.json")
+    platform.close_workspace(1)
+    platform.load_graph("stub", file_path="b.json")
+    assert workspace_ids(platform) == [2]
+
+
+def test_unknown_workspace_raises(platform):
+    with pytest.raises(WorkspaceNotFoundError):
+        platform.select_workspace(1)
+    with pytest.raises(WorkspaceNotFoundError):
+        platform.close_workspace(1)

@@ -115,3 +115,29 @@ def test_render_error_is_shown(client):
 
 def test_load_accepts_only_post(client):
     assert client.get("/load/").status_code == 405
+
+def test_workspaces_can_be_selected_and_closed(client, platform):
+    load(client, **{"param-file_path": "a.json"})
+    load(client, **{"param-file_path": "b.json"})
+    html = client.get("/").content.decode()
+    assert "Close a.json" in html and "Close b.json" in html
+
+    response = client.post("/workspaces/1/select/", {"visualizer": "second"})
+    assert response.status_code == 302 and response.url == "/?visualizer=second"
+    assert platform.active_workspace.id == 1
+
+    client.post("/workspaces/1/close/")
+    assert "Close a.json" not in client.get("/").content.decode()
+    assert platform.active_workspace.id == 2
+
+
+@pytest.mark.parametrize("action", ["select", "close"])
+def test_unknown_workspace_shows_error(client, action):
+    response = client.post(f"/workspaces/9/{action}/")
+    assert response.status_code == 400
+    assert "Workspace 9 is not open" in response.content.decode()
+
+
+@pytest.mark.parametrize("action", ["select", "close"])
+def test_workspace_actions_accept_only_post(client, action):
+    assert client.get(f"/workspaces/1/{action}/").status_code == 405

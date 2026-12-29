@@ -35,6 +35,22 @@
     </form>
 </header>
 
+{% if workspaces %}
+<form class="tabs" method="post" aria-label="Workspaces">
+    {% csrf_token %}
+    <input type="hidden" name="visualizer" value="{{ visualizer_id }}">
+    {% for workspace in workspaces %}
+    <span class="tab {% if workspace == active_workspace %}active{% endif %}">
+        <button class="name" title="{{ workspace.name }}"
+                formaction="{% url 'graph_platform:select_workspace' workspace.id %}"
+                {% if workspace == active_workspace %}aria-current="true"{% endif %}>{{ workspace.name }}</button>
+        <button class="close" aria-label="Close {{ workspace.name }}"
+                formaction="{% url 'graph_platform:close_workspace' workspace.id %}">&times;</button>
+    </span>
+    {% endfor %}
+</form>
+{% endif %}
+
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 
 <main>

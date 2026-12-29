@@ -8,7 +8,9 @@ from graph_platform.platform import (
     Platform,
     PlatformError,
     PluginNotFoundError,
+    WorkspaceNotFoundError,
 )
+from graph_platform.workspace import Query, Workspace
 
 __all__ = [
     "search",
@@ -21,4 +23,7 @@ __all__ = [
     "PlatformError",
     "PluginNotFoundError",
     "GraphNotLoadedError",
+    "WorkspaceNotFoundError",
+    "Workspace",
+    "Query",
 ]
