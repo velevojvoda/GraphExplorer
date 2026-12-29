@@ -8,6 +8,8 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 
+from graph_platform import WorkspaceNotFoundError
+
 logger = logging.getLogger(__name__)
 
 PARAMETER_PREFIX = "param-"
@@ -39,6 +41,33 @@ def load_graph(request):
             params=params,
             error=f"The graph could not be loaded. {error}",
         )
+    return _redirect_to_page(visualizer_id)
+
+
+@require_POST
+def select_workspace(request, workspace_id):
+    """Make the chosen workspace active, then show the page."""
+    return _change_workspace(request, _platform().select_workspace, workspace_id)
+
+
+@require_POST
+def close_workspace(request, workspace_id):
+    """Close the chosen workspace, then show the page."""
+    return _change_workspace(request, _platform().close_workspace, workspace_id)
+
+
+def _change_workspace(request, change, workspace_id):
+    """Call change with the workspace id and show the page, with an error if it fails."""
+    visualizer_id = request.POST.get("visualizer", "")
+    try:
+        change(workspace_id)
+    except WorkspaceNotFoundError as error:
+        return _page(request, visualizer_id=visualizer_id, error=str(error))
+    return _redirect_to_page(visualizer_id)
+
+
+def _redirect_to_page(visualizer_id):
+    """Redirect to the page, so that refreshing it does not repeat the action."""
     return redirect(f"{reverse('graph_platform:index')}?{urlencode({'visualizer': visualizer_id})}")
 
 
@@ -56,7 +85,7 @@ def _page(request, visualizer_id, data_source_id="", params=None, error=""):
         data_source_id = platform.data_sources[0].identifier()
 
     graph_html = ""
-    if platform.graph is not None:
+    if platform.active_workspace is not None:
         try:
             graph_html = platform.render(visualizer_id)
         except Exception as render_error:  # a plugin may raise any error
@@ -76,6 +105,8 @@ def _page(request, visualizer_id, data_source_id="", params=None, error=""):
         "visualizer_id": visualizer_id,
         "graph_html": graph_html,
         "error": error,
+        "workspaces": platform.workspaces,
+        "active_workspace": platform.active_workspace,
     }
     return render(request, "graph_platform/index.html", context, status=400 if error else 200)
 
