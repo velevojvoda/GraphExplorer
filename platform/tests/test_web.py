@@ -141,3 +141,93 @@ def test_unknown_workspace_shows_error(client, action):
 @pytest.mark.parametrize("action", ["select", "close"])
 def test_workspace_actions_accept_only_post(client, action):
     assert client.get(f"/workspaces/1/{action}/").status_code == 405
+
+
+def test_search_and_filter_fields_need_a_graph(client):
+    assert 'name="search"' not in client.get("/").content.decode()
+    load(client)
+    html = client.get("/").content.decode()
+    assert 'name="search"' in html and 'name="filter"' in html
+
+
+@pytest.mark.parametrize(
+    "url, data",
+    [("/search/", {"search": "anja"}), ("/filter/", {"filter": "Name == Anja"})],
+)
+def test_query_draws_only_matching_nodes(client, url, data):
+    load(client)
+    response = client.post(url, {**data, "visualizer": "second"})
+    assert response.status_code == 302 and response.url == "/?visualizer=second"
+    assert "<p>second: 1 nodes, 0 edges</p>" in client.get(response.url).content.decode()
+
+
+def test_queries_are_applied_one_after_another(client):
+    load(client)
+    client.post("/filter/", {"filter": "Name != Anja"})
+    client.post("/search/", {"search": "anja"})
+    html = client.get("/").content.decode()
+    assert "0 nodes, 0 edges" in html
+    assert "filter: Name != Anja" in html and "search: anja" in html
+
+
+def test_one_query_can_be_removed(client, platform):
+    load(client)
+    client.post("/filter/", {"filter": "Name != Anja"})
+    client.post("/search/", {"search": "anja"})
+    client.post("/queries/0/remove/")
+    assert [query.text for query in platform.active_workspace.queries] == ["anja"]
+    assert "1 nodes, 0 edges" in client.get("/").content.decode()
+
+
+def test_reset_returns_to_original_graph(client):
+    load(client)
+    client.post("/filter/", {"filter": "Name != Anja"})
+    client.post("/search/", {"search": "nina"})
+    client.post("/queries/reset/")
+    assert "2 nodes, 1 edges" in client.get("/").content.decode()
+
+
+def test_every_workspace_keeps_its_queries(client):
+    load(client)
+    client.post("/search/", {"search": "anja"})
+    load(client)
+    assert "2 nodes, 1 edges" in client.get("/").content.decode()
+    client.post("/workspaces/1/select/")
+    assert "1 nodes, 0 edges" in client.get("/").content.decode()
+
+
+@pytest.mark.parametrize(
+    "url, data, message",
+    [
+        ("/search/", {"search": "  "}, "The search is empty"),
+        ("/filter/", {"filter": "Name"}, "Invalid filter"),
+        ("/queries/5/remove/", {}, "There is no query at position 5"),
+    ],
+)
+def test_invalid_query_shows_error_and_keeps_graph(client, url, data, message):
+    load(client)
+    response = client.post(url, data)
+    html = response.content.decode()
+    assert response.status_code == 400
+    assert message in html and "2 nodes, 1 edges" in html
+
+
+def test_value_of_wrong_type_shows_error_and_keeps_text(client, source):
+    source.graph.update_node("1", {"Age": 25})
+    load(client)
+    response = client.post("/filter/", {"filter": "Age > abc"})
+    html = response.content.decode()
+    assert response.status_code == 400
+    assert "is int" in html and 'value="Age &gt; abc"' in html
+
+
+@pytest.mark.parametrize("url", ["/search/", "/filter/", "/queries/0/remove/", "/queries/reset/"])
+def test_query_without_graph_shows_error(client, url):
+    response = client.post(url)
+    assert response.status_code == 400
+    assert "Load a graph first." in response.content.decode()
+
+
+@pytest.mark.parametrize("url", ["/search/", "/filter/", "/queries/0/remove/", "/queries/reset/"])
+def test_query_actions_accept_only_post(client, url):
+    assert client.get(url).status_code == 405

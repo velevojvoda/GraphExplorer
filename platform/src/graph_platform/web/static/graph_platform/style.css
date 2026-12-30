@@ -62,6 +62,31 @@ button { cursor: pointer; }
 .tab .close { padding: 6px 10px 6px 2px; color: var(--muted); }
 .tab .close:hover { color: #8a1c1c; }
 
+.queries {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 32px;
+    padding: 8px 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.queries form { gap: 8px; }
+.queries input { width: 200px; }
+.active-queries { flex-basis: 100%; }
+.query {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    padding-left: 10px;
+    background: #dfe4e9;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+.query button { color: var(--muted); background: none; border: 0; }
+.query button:hover { color: #8a1c1c; }
+
 .error { padding: 10px 16px; color: #8a1c1c; background: #fdecec; overflow-wrap: anywhere; }
 .hint { color: var(--muted); }
 
