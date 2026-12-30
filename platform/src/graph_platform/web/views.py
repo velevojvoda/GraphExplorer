@@ -66,6 +66,48 @@ def _change_workspace(request, change, workspace_id):
     return _redirect_to_page(visualizer_id)
 
 
+@require_POST
+def add_search(request):
+    """Search the graph of the active workspace, then show the page."""
+    text = request.POST.get("search", "")
+    return _change_queries(request, lambda workspace: workspace.search(text), search_text=text)
+
+
+@require_POST
+def add_filter(request):
+    """Filter the graph of the active workspace, then show the page."""
+    text = request.POST.get("filter", "")
+    return _change_queries(request, lambda workspace: workspace.filter(text), filter_text=text)
+
+
+@require_POST
+def remove_query(request, position):
+    """Remove one search or filter of the active workspace, then show the page."""
+    return _change_queries(request, lambda workspace: workspace.remove_query(position))
+
+
+@require_POST
+def reset_queries(request):
+    """Remove all searches and filters of the active workspace, then show the page."""
+    return _change_queries(request, lambda workspace: workspace.reset())
+
+
+def _change_queries(request, change, **entered):
+    """Call change with the active workspace and show the page.
+
+    If it fails, the page shows the error and keeps the text the user entered.
+    """
+    visualizer_id = request.POST.get("visualizer", "")
+    workspace = _platform().active_workspace
+    if workspace is None:
+        return _page(request, visualizer_id=visualizer_id, error="Load a graph first.")
+    try:
+        change(workspace)
+    except ValueError as error:  # FilterError is also a ValueError
+        return _page(request, visualizer_id=visualizer_id, error=str(error), **entered)
+    return _redirect_to_page(visualizer_id)
+
+
 def _redirect_to_page(visualizer_id):
     """Redirect to the page, so that refreshing it does not repeat the action."""
     return redirect(f"{reverse('graph_platform:index')}?{urlencode({'visualizer': visualizer_id})}")
@@ -76,7 +118,9 @@ def _platform():
     return apps.get_app_config("graph_platform").platform
 
 
-def _page(request, visualizer_id, data_source_id="", params=None, error=""):
+def _page(
+    request, visualizer_id, data_source_id="", params=None, error="", search_text="", filter_text=""
+):
     """Return the whole page. The status is 400 if there is an error to show."""
     platform = _platform()
     if not visualizer_id and platform.visualizers:
@@ -107,6 +151,8 @@ def _page(request, visualizer_id, data_source_id="", params=None, error=""):
         "error": error,
         "workspaces": platform.workspaces,
         "active_workspace": platform.active_workspace,
+        "search_text": search_text,
+        "filter_text": filter_text,
     }
     return render(request, "graph_platform/index.html", context, status=400 if error else 200)
 

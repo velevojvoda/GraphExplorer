@@ -51,6 +51,40 @@
 </form>
 {% endif %}
 
+{% if active_workspace %}
+<section class="queries" aria-label="Search and filter">
+    <form method="post" action="{% url 'graph_platform:add_search' %}">
+        {% csrf_token %}
+        <input type="hidden" name="visualizer" value="{{ visualizer_id }}">
+        <label>Search
+            <input name="search" value="{{ search_text }}" placeholder="any text" required>
+        </label>
+        <button>Search</button>
+    </form>
+    <form method="post" action="{% url 'graph_platform:add_filter' %}">
+        {% csrf_token %}
+        <input type="hidden" name="visualizer" value="{{ visualizer_id }}">
+        <label>Filter
+            <input name="filter" value="{{ filter_text }}" placeholder="age &gt; 30" required>
+        </label>
+        <button>Filter</button>
+    </form>
+    {% if active_workspace.queries %}
+    <form class="active-queries" method="post" aria-label="Active searches and filters">
+        {% csrf_token %}
+        <input type="hidden" name="visualizer" value="{{ visualizer_id }}">
+        {% for query in active_workspace.queries %}
+        <span class="query">{{ query.kind }}: {{ query.text }}
+            <button aria-label="Remove {{ query.kind }}: {{ query.text }}"
+                    formaction="{% url 'graph_platform:remove_query' forloop.counter0 %}">&times;</button>
+        </span>
+        {% endfor %}
+        <button formaction="{% url 'graph_platform:reset_queries' %}">Reset</button>
+    </form>
+    {% endif %}
+</section>
+{% endif %}
+
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 
 <main>
