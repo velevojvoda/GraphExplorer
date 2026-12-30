@@ -11,6 +11,7 @@ from graph_platform.platform import (
     WorkspaceNotFoundError,
 )
 from graph_platform.workspace import Query, Workspace
+from graph_platform.cli import CommandError, Terminal, parse_command
 
 __all__ = [
     "search",
@@ -26,4 +27,7 @@ __all__ = [
     "WorkspaceNotFoundError",
     "Workspace",
     "Query",
+    "Terminal",
+    "CommandError",
+    "parse_command",
 ]

@@ -15,4 +15,5 @@ urlpatterns = [
     path("filter/", views.add_filter, name="add_filter"),
     path("queries/<int:position>/remove/", views.remove_query, name="remove_query"),
     path("queries/reset/", views.reset_queries, name="reset_queries"),
+    path("command/", views.run_command, name="run_command"),
 ]

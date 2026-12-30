@@ -6,7 +6,6 @@ from pathlib import Path
 import pytest
 
 from graph_api import DataSourcePlugin
-from xml_data_source.builder import convert_value
 from xml_data_source.plugin import XmlDataSource
 
 EXAMPLES = Path(__file__).parent.parent / "examples"
@@ -147,26 +146,9 @@ def test_unknown_reference_is_ordinary_attribute(load, reference):
     assert graph.get_node("a_1").attributes == {"tag": "a", "reference": reference, "x": 1}
 
 
-@pytest.mark.parametrize(
-    "text, expected",
-    [
-        ("25", 25),
-        (" -3 ", -3),
-        ("1.75", 1.75),
-        ("2026-01-15", date(2026, 1, 15)),
-        ("2026-02-31", "2026-02-31"),
-        ("021", "021"),
-        ("+38121", "+38121"),
-        ("true", "true"),
-        ("nan", "nan"),
-        ("Novi Sad", "Novi Sad"),
-        ("", ""),
-    ],
-)
-def test_values_get_their_type(text, expected):
-    value = convert_value(text)
-    assert value == expected
-    assert type(value) is type(expected)
+def test_values_get_their_type(load):
+    graph = load("<a><x>1.75</x><y>2026-01-15</y></a>")
+    assert graph.nodes[0].attributes == {"tag": "a", "x": 1.75, "y": date(2026, 1, 15)}
 
 
 def test_very_deep_document(load):

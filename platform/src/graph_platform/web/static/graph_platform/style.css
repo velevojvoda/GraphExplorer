@@ -134,6 +134,12 @@ main {
 .terminal { color: #d9e2ec; background: #17202a; border-radius: 4px; }
 .terminal summary { padding: 8px 12px; font-size: 13px; font-weight: bold; cursor: pointer; }
 #terminal { height: 130px; padding: 4px 12px 12px; font: 13px/1.5 Consolas, monospace; overflow: auto; }
+#terminal pre { margin: 0; font: inherit; color: #9fb3c8; white-space: pre-wrap; overflow-wrap: anywhere; }
+#terminal pre.failed { color: #ff9b9b; }
+#terminal .command { overflow-wrap: anywhere; }
+#terminal form { flex-wrap: nowrap; gap: 8px; }
+#terminal label { color: inherit; }
+#terminal input { flex: 1; padding: 0; color: inherit; background: none; border: 0; outline: 0; }
 
 @media (max-width: 800px) {
     body { height: auto; }

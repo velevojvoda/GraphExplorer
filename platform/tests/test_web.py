@@ -7,7 +7,7 @@ from django.conf import settings
 from django.test import Client
 from django.urls import include, path
 
-from graph_platform import Platform
+from graph_platform import Platform, Terminal
 from test_platform import StubDataSource, StubVisualizer
 
 urlpatterns = [path("", include("graph_platform.web.urls"))]
@@ -42,6 +42,7 @@ def platform(source, monkeypatch):
         [source], [StubVisualizer("first"), StubVisualizer("second"), BrokenVisualizer("zbroken")]
     )
     monkeypatch.setattr(apps.get_app_config("graph_platform"), "platform", platform)
+    monkeypatch.setattr(apps.get_app_config("graph_platform"), "terminal", Terminal(platform))
     return platform
 
 
@@ -231,3 +232,29 @@ def test_query_without_graph_shows_error(client, url):
 @pytest.mark.parametrize("url", ["/search/", "/filter/", "/queries/0/remove/", "/queries/reset/"])
 def test_query_actions_accept_only_post(client, url):
     assert client.get(url).status_code == 405
+
+
+def test_command_changes_graph_and_shows_output(client):
+    load(client)
+    response = client.post("/command/", {"command": "create node --id=3", "visualizer": "second"})
+    assert response.status_code == 302
+    assert response.url == "/?visualizer=second#command"
+    html = client.get(response.url).content.decode()
+    assert "Node 3 is created." in html and "3 nodes, 1 edges" in html
+
+
+def test_command_error_is_shown_in_terminal(client):
+    load(client)
+    client.post("/command/", {"command": "delete node --id=1"})
+    html = client.get("/").content.decode()
+    assert 'class="failed"' in html and "still has edges" in html
+    assert "2 nodes, 1 edges" in html
+
+
+def test_command_text_is_escaped(client):
+    client.post("/command/", {"command": "<script>alert(1)</script>"})
+    assert "<script>alert" not in client.get("/").content.decode()
+
+
+def test_command_accepts_only_post(client):
+    assert client.get("/command/").status_code == 405

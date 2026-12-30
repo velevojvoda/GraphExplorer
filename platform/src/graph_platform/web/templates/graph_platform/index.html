@@ -123,7 +123,21 @@
 
     <details class="terminal" id="terminal-panel" open>
         <summary>Terminal</summary>
-        <div id="terminal">The terminal is not ready yet.</div>
+        <div id="terminal">
+            {% for entry in terminal_history %}
+            <p>&gt; <span class="command">{{ entry.line }}</span></p>
+            <pre {% if entry.failed %}class="failed"{% endif %}>{{ entry.output }}</pre>
+            {% empty %}
+            <p>Type help to see all commands.</p>
+            {% endfor %}
+            <form method="post" action="{% url 'graph_platform:run_command' %}">
+                {% csrf_token %}
+                <input type="hidden" name="visualizer" value="{{ visualizer_id }}">
+                <label for="command">&gt;</label>
+                <input name="command" id="command" aria-label="Command" autocomplete="off"
+                       autocapitalize="off" spellcheck="false" required>
+            </form>
+        </div>
     </details>
 </main>
 </body>

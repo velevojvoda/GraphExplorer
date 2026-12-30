@@ -2,18 +2,12 @@
 
 from __future__ import annotations
 import re
-from datetime import date
 from typing import Iterable, Iterator
 from xml.etree.ElementTree import Element
 
-from graph_api import AttributeValue, Edge, Graph, Node
+from graph_api import AttributeValue, Edge, Graph, Node, convert_value
 
 REFERENCE = "reference"
-
-# Numbers with leading zeros or a plus sign (e.g. phone numbers) stay text.
-_INT = re.compile(r"-?(0|[1-9][0-9]*)")
-_FLOAT = re.compile(r"-?(0|[1-9][0-9]*)\.[0-9]+")
-_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 # One step of a path: a tag with an optional position, e.g. "Person[2]".
 _STEP = re.compile(r"([^\[\]]+)(?:\[([1-9][0-9]*)\])?")
@@ -180,18 +174,3 @@ def _add(attributes: dict[str, AttributeValue], name: str, text: str) -> None:
         number += 1
         key = f"{name}_{number}"
     attributes[key] = convert_value(text)
-
-
-def convert_value(text: str) -> AttributeValue:
-    """Return text as int, float or date if it is written as one, otherwise as str."""
-    text = text.strip()
-    if _INT.fullmatch(text):
-        return int(text)
-    if _FLOAT.fullmatch(text):
-        return float(text)
-    if _DATE.fullmatch(text):
-        try:
-            return date.fromisoformat(text)
-        except ValueError:  # looks like a date but does not exist, e.g. 2026-02-31
-            return text
-    return text
