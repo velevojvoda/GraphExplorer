@@ -58,8 +58,9 @@ def filter_graph(graph: Graph, query: str):
 
     The value is converted to the type of the node's attribute (int, float,
     date or str) and compared by that type, so ``"Age > 9"`` compares numbers,
-    not text. A date is written as ``YYYY-MM-DD``. Nodes without the attribute
-    are left out. Only edges between the kept nodes are kept.
+    not text. If the attribute is int in some nodes and float in others, all of
+    them are compared as float. A date is written as ``YYYY-MM-DD``. Nodes without
+    the attribute are left out. Only edges between the kept nodes are kept.
 
     :param graph: The graph to filter. It is not changed.
     :param query: The filter query.
@@ -69,12 +70,16 @@ def filter_graph(graph: Graph, query: str):
     converted to the type of the attribute. """
     condition = parse_filter(query)
     compare = _COMPARATORS[condition.comparator]
+    has_float = any(
+        isinstance(node.attributes.get(condition.attribute), float) for node in graph.nodes
+    )
     selected = []
     for node in graph.nodes:
         if condition.attribute not in node.attributes:
             continue
         actual = node.attributes[condition.attribute]
-        expected = _convert(condition.value, actual, condition.attribute)
+        like = 0.0 if has_float and isinstance(actual, int) else actual
+        expected = _convert(condition.value, like, condition.attribute)
         if compare(actual, expected):
             selected.append(node.id)
     return graph.subgraph(selected)

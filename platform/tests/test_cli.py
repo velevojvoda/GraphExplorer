@@ -183,3 +183,10 @@ def test_history_keeps_lines_and_outputs(platform):
         ("search Anja", False),
         ("draw", True),
     ]
+
+
+def test_whole_number_can_be_added_while_decimal_filter_is_active(platform, run):
+    run("edit node --id=1 --property Height=1.75")
+    run("filter 'Height > 1.5'")
+    run("create node --id=3 --property Height=2")
+    assert shown(platform) == ["1", "3"]

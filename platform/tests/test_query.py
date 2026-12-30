@@ -101,6 +101,18 @@ def test_filter_accepts_whole_number_for_float_attribute(graph):
     assert ids(filter_graph(graph, "Height < 170").nodes) == ["1"]
 
 
+def test_filter_compares_int_and_float_of_same_attribute(graph):
+    graph.update_node("3", {"Height": 180})
+    assert ids(filter_graph(graph, "Height > 170.5").nodes) == ["2", "3"]
+    assert ids(filter_graph(graph, "Height == 180").nodes) == ["3"]
+
+
+def test_filter_wrong_type_for_int_and_float_raises(graph):
+    graph.update_node("3", {"Height": 180})
+    with pytest.raises(FilterError):
+        filter_graph(graph, "Height > tall")
+
+
 def test_filter_compares_date(graph):
     assert ids(filter_graph(graph, "Born >= 2000-01-01").nodes) == ["1"]
     assert ids(filter_graph(graph, "Born < 2000-01-01").nodes) == []
