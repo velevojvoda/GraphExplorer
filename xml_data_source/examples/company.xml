@@ -1,0 +1,1380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Acyclic graph: company, departments, teams and employees. -->
+<company>
+  <name>Example Software</name>
+  <founded>2008-04-15</founded>
+  <department>
+    <name>Development</name>
+    <floor>6</floor>
+    <team>
+      <name>Development 1</name>
+      <employee>
+        <name>Filip Stojanovic</name>
+        <age>34</age>
+        <salary>1562.00</salary>
+        <hired>2016-11-04</hired>
+      </employee>
+      <employee>
+        <name>Sara Nikolic</name>
+        <age>37</age>
+        <salary>3034.00</salary>
+        <hired>2025-04-17</hired>
+      </employee>
+      <employee>
+        <name>Nina Djordjevic</name>
+        <age>42</age>
+        <salary>2456.50</salary>
+        <hired>2016-08-01</hired>
+      </employee>
+      <employee>
+        <name>Stefan Stojanovic</name>
+        <age>26</age>
+        <salary>1902.00</salary>
+        <hired>2022-01-21</hired>
+      </employee>
+      <employee>
+        <name>Jelena Jovanovic</name>
+        <age>25</age>
+        <salary>3488.00</salary>
+        <hired>2010-01-20</hired>
+      </employee>
+      <employee>
+        <name>Milica Nikolic</name>
+        <age>60</age>
+        <salary>2906.00</salary>
+        <hired>2019-01-17</hired>
+      </employee>
+      <employee>
+        <name>Marko Savic</name>
+        <age>28</age>
+        <salary>1449.50</salary>
+        <hired>2023-10-06</hired>
+      </employee>
+      <employee>
+        <name>Marko Ilic</name>
+        <age>58</age>
+        <salary>2890.50</salary>
+        <hired>2025-02-09</hired>
+      </employee>
+      <employee>
+        <name>Stefan Pavlovic</name>
+        <age>55</age>
+        <salary>3113.50</salary>
+        <hired>2016-07-15</hired>
+      </employee>
+      <employee>
+        <name>Milos Kovacevic</name>
+        <age>61</age>
+        <salary>1159.50</salary>
+        <hired>2016-10-02</hired>
+      </employee>
+      <employee>
+        <name>Vuk Savic</name>
+        <age>45</age>
+        <salary>2875.50</salary>
+        <hired>2019-12-09</hired>
+      </employee>
+      <employee>
+        <name>Luka Jovanovic</name>
+        <age>34</age>
+        <salary>3418.00</salary>
+        <hired>2020-11-06</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Development 2</name>
+      <employee>
+        <name>Stefan Ilic</name>
+        <age>61</age>
+        <salary>3177.00</salary>
+        <hired>2014-01-01</hired>
+      </employee>
+      <employee>
+        <name>Luka Djordjevic</name>
+        <age>44</age>
+        <salary>1342.50</salary>
+        <hired>2024-07-07</hired>
+      </employee>
+      <employee>
+        <name>Milos Lukic</name>
+        <age>40</age>
+        <salary>1575.50</salary>
+        <hired>2019-12-17</hired>
+      </employee>
+      <employee>
+        <name>Milos Ilic</name>
+        <age>39</age>
+        <salary>2620.50</salary>
+        <hired>2009-08-21</hired>
+      </employee>
+      <employee>
+        <name>Ivana Kovacevic</name>
+        <age>33</age>
+        <salary>1348.50</salary>
+        <hired>2020-12-23</hired>
+      </employee>
+      <employee>
+        <name>Nikola Stojanovic</name>
+        <age>24</age>
+        <salary>1132.50</salary>
+        <hired>2014-05-31</hired>
+      </employee>
+      <employee>
+        <name>Stefan Markovic</name>
+        <age>38</age>
+        <salary>1305.00</salary>
+        <hired>2012-06-02</hired>
+      </employee>
+      <employee>
+        <name>Stefan Jovanovic</name>
+        <age>37</age>
+        <salary>2119.50</salary>
+        <hired>2022-11-24</hired>
+      </employee>
+      <employee>
+        <name>Sara Pavlovic</name>
+        <age>38</age>
+        <salary>2023.00</salary>
+        <hired>2012-11-26</hired>
+      </employee>
+      <employee>
+        <name>Milos Savic</name>
+        <age>63</age>
+        <salary>1128.50</salary>
+        <hired>2025-05-18</hired>
+      </employee>
+      <employee>
+        <name>Uros Pavlovic</name>
+        <age>29</age>
+        <salary>1249.00</salary>
+        <hired>2021-02-09</hired>
+      </employee>
+      <employee>
+        <name>Dusan Savic</name>
+        <age>43</age>
+        <salary>1514.00</salary>
+        <hired>2025-03-09</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Development 3</name>
+      <employee>
+        <name>Filip Kovacevic</name>
+        <age>23</age>
+        <salary>1832.00</salary>
+        <hired>2020-12-12</hired>
+      </employee>
+      <employee>
+        <name>Teodora Nikolic</name>
+        <age>38</age>
+        <salary>2922.50</salary>
+        <hired>2025-05-30</hired>
+      </employee>
+      <employee>
+        <name>Filip Djordjevic</name>
+        <age>22</age>
+        <salary>2643.00</salary>
+        <hired>2020-12-23</hired>
+      </employee>
+      <employee>
+        <name>Marko Popovic</name>
+        <age>23</age>
+        <salary>2429.50</salary>
+        <hired>2024-01-30</hired>
+      </employee>
+      <employee>
+        <name>Filip Petrovic</name>
+        <age>28</age>
+        <salary>1408.00</salary>
+        <hired>2022-09-19</hired>
+      </employee>
+      <employee>
+        <name>Petar Petrovic</name>
+        <age>31</age>
+        <salary>1622.00</salary>
+        <hired>2021-07-26</hired>
+      </employee>
+      <employee>
+        <name>Katarina Savic</name>
+        <age>40</age>
+        <salary>2892.00</salary>
+        <hired>2017-05-09</hired>
+      </employee>
+      <employee>
+        <name>Ivana Stojanovic</name>
+        <age>59</age>
+        <salary>1405.50</salary>
+        <hired>2023-06-29</hired>
+      </employee>
+      <employee>
+        <name>Dusan Lukic</name>
+        <age>31</age>
+        <salary>2245.50</salary>
+        <hired>2016-07-28</hired>
+      </employee>
+      <employee>
+        <name>Marko Jovanovic</name>
+        <age>39</age>
+        <salary>1719.50</salary>
+        <hired>2014-10-22</hired>
+      </employee>
+      <employee>
+        <name>Nina Petrovic</name>
+        <age>34</age>
+        <salary>2580.50</salary>
+        <hired>2021-01-03</hired>
+      </employee>
+      <employee>
+        <name>Petar Ilic</name>
+        <age>30</age>
+        <salary>1166.50</salary>
+        <hired>2023-08-02</hired>
+      </employee>
+    </team>
+  </department>
+  <department>
+    <name>Design</name>
+    <floor>4</floor>
+    <team>
+      <name>Design 1</name>
+      <employee>
+        <name>Luka Pavlovic</name>
+        <age>47</age>
+        <salary>3309.50</salary>
+        <hired>2016-08-26</hired>
+      </employee>
+      <employee>
+        <name>Ana Markovic</name>
+        <age>49</age>
+        <salary>2684.00</salary>
+        <hired>2010-07-29</hired>
+      </employee>
+      <employee>
+        <name>Filip Popovic</name>
+        <age>29</age>
+        <salary>1472.50</salary>
+        <hired>2013-03-22</hired>
+      </employee>
+      <employee>
+        <name>Uros Stojanovic</name>
+        <age>31</age>
+        <salary>2058.50</salary>
+        <hired>2020-06-02</hired>
+      </employee>
+      <employee>
+        <name>Tamara Djordjevic</name>
+        <age>46</age>
+        <salary>2259.00</salary>
+        <hired>2015-01-05</hired>
+      </employee>
+      <employee>
+        <name>Jovana Djordjevic</name>
+        <age>43</age>
+        <salary>1283.00</salary>
+        <hired>2010-08-04</hired>
+      </employee>
+      <employee>
+        <name>Uros Nikolic</name>
+        <age>53</age>
+        <salary>1577.50</salary>
+        <hired>2009-08-20</hired>
+      </employee>
+      <employee>
+        <name>Luka Nikolic</name>
+        <age>55</age>
+        <salary>3182.00</salary>
+        <hired>2009-03-27</hired>
+      </employee>
+      <employee>
+        <name>Katarina Pavlovic</name>
+        <age>63</age>
+        <salary>1653.50</salary>
+        <hired>2020-05-04</hired>
+      </employee>
+      <employee>
+        <name>Uros Djordjevic</name>
+        <age>53</age>
+        <salary>987.50</salary>
+        <hired>2024-01-23</hired>
+      </employee>
+      <employee>
+        <name>Milica Stojanovic</name>
+        <age>52</age>
+        <salary>1402.50</salary>
+        <hired>2021-04-19</hired>
+      </employee>
+      <employee>
+        <name>Dusan Petrovic</name>
+        <age>48</age>
+        <salary>3103.50</salary>
+        <hired>2021-08-26</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Design 2</name>
+      <employee>
+        <name>Vuk Nikolic</name>
+        <age>46</age>
+        <salary>2226.50</salary>
+        <hired>2021-06-12</hired>
+      </employee>
+      <employee>
+        <name>Nikola Petrovic</name>
+        <age>37</age>
+        <salary>906.50</salary>
+        <hired>2009-04-07</hired>
+      </employee>
+      <employee>
+        <name>Jovana Jovanovic</name>
+        <age>60</age>
+        <salary>2733.00</salary>
+        <hired>2018-06-21</hired>
+      </employee>
+      <employee>
+        <name>Ivana Ilic</name>
+        <age>32</age>
+        <salary>2959.50</salary>
+        <hired>2010-04-15</hired>
+      </employee>
+      <employee>
+        <name>Jelena Pavlovic</name>
+        <age>36</age>
+        <salary>3094.50</salary>
+        <hired>2021-05-07</hired>
+      </employee>
+      <employee>
+        <name>Ana Lukic</name>
+        <age>24</age>
+        <salary>2951.50</salary>
+        <hired>2013-03-19</hired>
+      </employee>
+      <employee>
+        <name>Nina Savic</name>
+        <age>61</age>
+        <salary>1423.00</salary>
+        <hired>2020-03-29</hired>
+      </employee>
+      <employee>
+        <name>Vuk Markovic</name>
+        <age>53</age>
+        <salary>1690.00</salary>
+        <hired>2025-12-22</hired>
+      </employee>
+      <employee>
+        <name>Marko Lukic</name>
+        <age>53</age>
+        <salary>3152.50</salary>
+        <hired>2020-01-03</hired>
+      </employee>
+      <employee>
+        <name>Nikola Kovacevic</name>
+        <age>34</age>
+        <salary>1233.50</salary>
+        <hired>2012-08-01</hired>
+      </employee>
+      <employee>
+        <name>Petar Lukic</name>
+        <age>35</age>
+        <salary>2883.50</salary>
+        <hired>2014-04-06</hired>
+      </employee>
+      <employee>
+        <name>Nikola Nikolic</name>
+        <age>41</age>
+        <salary>2816.50</salary>
+        <hired>2010-02-09</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Design 3</name>
+      <employee>
+        <name>Stefan Kovacevic</name>
+        <age>53</age>
+        <salary>2456.50</salary>
+        <hired>2022-03-08</hired>
+      </employee>
+      <employee>
+        <name>Uros Jovanovic</name>
+        <age>35</age>
+        <salary>1291.50</salary>
+        <hired>2015-04-20</hired>
+      </employee>
+      <employee>
+        <name>Milos Nikolic</name>
+        <age>55</age>
+        <salary>3455.00</salary>
+        <hired>2024-08-01</hired>
+      </employee>
+      <employee>
+        <name>Nikola Popovic</name>
+        <age>25</age>
+        <salary>1356.00</salary>
+        <hired>2017-03-20</hired>
+      </employee>
+      <employee>
+        <name>Katarina Nikolic</name>
+        <age>51</age>
+        <salary>2576.50</salary>
+        <hired>2018-01-04</hired>
+      </employee>
+      <employee>
+        <name>Katarina Stojanovic</name>
+        <age>36</age>
+        <salary>2581.00</salary>
+        <hired>2024-02-18</hired>
+      </employee>
+      <employee>
+        <name>Petar Kovacevic</name>
+        <age>41</age>
+        <salary>1178.50</salary>
+        <hired>2023-04-05</hired>
+      </employee>
+      <employee>
+        <name>Katarina Petrovic</name>
+        <age>38</age>
+        <salary>2689.50</salary>
+        <hired>2024-12-11</hired>
+      </employee>
+      <employee>
+        <name>Luka Ilic</name>
+        <age>24</age>
+        <salary>2985.00</salary>
+        <hired>2021-06-03</hired>
+      </employee>
+      <employee>
+        <name>Milos Stojanovic</name>
+        <age>53</age>
+        <salary>925.50</salary>
+        <hired>2010-10-06</hired>
+      </employee>
+      <employee>
+        <name>Teodora Markovic</name>
+        <age>38</age>
+        <salary>1647.00</salary>
+        <hired>2015-04-17</hired>
+      </employee>
+      <employee>
+        <name>Tamara Popovic</name>
+        <age>59</age>
+        <salary>2932.50</salary>
+        <hired>2024-02-23</hired>
+      </employee>
+    </team>
+  </department>
+  <department>
+    <name>Marketing</name>
+    <floor>4</floor>
+    <team>
+      <name>Marketing 1</name>
+      <employee>
+        <name>Uros Ilic</name>
+        <age>46</age>
+        <salary>2638.00</salary>
+        <hired>2019-03-29</hired>
+      </employee>
+      <employee>
+        <name>Jelena Savic</name>
+        <age>62</age>
+        <salary>1919.50</salary>
+        <hired>2009-05-28</hired>
+      </employee>
+      <employee>
+        <name>Milos Petrovic</name>
+        <age>48</age>
+        <salary>1785.00</salary>
+        <hired>2022-02-11</hired>
+      </employee>
+      <employee>
+        <name>Petar Djordjevic</name>
+        <age>46</age>
+        <salary>3086.50</salary>
+        <hired>2024-10-02</hired>
+      </employee>
+      <employee>
+        <name>Luka Savic</name>
+        <age>27</age>
+        <salary>2991.50</salary>
+        <hired>2021-09-04</hired>
+      </employee>
+      <employee>
+        <name>Dusan Pavlovic</name>
+        <age>62</age>
+        <salary>2064.50</salary>
+        <hired>2017-03-18</hired>
+      </employee>
+      <employee>
+        <name>Luka Popovic</name>
+        <age>37</age>
+        <salary>2598.00</salary>
+        <hired>2016-11-23</hired>
+      </employee>
+      <employee>
+        <name>Nikola Ilic</name>
+        <age>35</age>
+        <salary>1790.50</salary>
+        <hired>2012-07-29</hired>
+      </employee>
+      <employee>
+        <name>Uros Lukic</name>
+        <age>26</age>
+        <salary>2872.00</salary>
+        <hired>2014-03-24</hired>
+      </employee>
+      <employee>
+        <name>Nikola Lukic</name>
+        <age>25</age>
+        <salary>2257.50</salary>
+        <hired>2010-05-08</hired>
+      </employee>
+      <employee>
+        <name>Sara Markovic</name>
+        <age>25</age>
+        <salary>2715.00</salary>
+        <hired>2011-09-01</hired>
+      </employee>
+      <employee>
+        <name>Luka Kovacevic</name>
+        <age>53</age>
+        <salary>2629.00</salary>
+        <hired>2011-06-25</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Marketing 2</name>
+      <employee>
+        <name>Vuk Petrovic</name>
+        <age>37</age>
+        <salary>2639.50</salary>
+        <hired>2017-08-07</hired>
+      </employee>
+      <employee>
+        <name>Marko Markovic</name>
+        <age>55</age>
+        <salary>2840.50</salary>
+        <hired>2024-01-02</hired>
+      </employee>
+      <employee>
+        <name>Teodora Djordjevic</name>
+        <age>63</age>
+        <salary>3157.00</salary>
+        <hired>2024-10-22</hired>
+      </employee>
+      <employee>
+        <name>Tamara Pavlovic</name>
+        <age>55</age>
+        <salary>2524.00</salary>
+        <hired>2015-08-27</hired>
+      </employee>
+      <employee>
+        <name>Dusan Nikolic</name>
+        <age>62</age>
+        <salary>3226.50</salary>
+        <hired>2009-05-07</hired>
+      </employee>
+      <employee>
+        <name>Milica Pavlovic</name>
+        <age>51</age>
+        <salary>2076.00</salary>
+        <hired>2024-01-19</hired>
+      </employee>
+      <employee>
+        <name>Tamara Markovic</name>
+        <age>36</age>
+        <salary>2216.00</salary>
+        <hired>2021-06-28</hired>
+      </employee>
+      <employee>
+        <name>Vuk Stojanovic</name>
+        <age>53</age>
+        <salary>1331.50</salary>
+        <hired>2010-08-03</hired>
+      </employee>
+      <employee>
+        <name>Marko Djordjevic</name>
+        <age>29</age>
+        <salary>2622.50</salary>
+        <hired>2019-03-09</hired>
+      </employee>
+      <employee>
+        <name>Uros Petrovic</name>
+        <age>34</age>
+        <salary>1596.00</salary>
+        <hired>2010-06-21</hired>
+      </employee>
+      <employee>
+        <name>Katarina Ilic</name>
+        <age>57</age>
+        <salary>3217.00</salary>
+        <hired>2009-01-31</hired>
+      </employee>
+      <employee>
+        <name>Marko Nikolic</name>
+        <age>30</age>
+        <salary>3357.00</salary>
+        <hired>2015-03-02</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Marketing 3</name>
+      <employee>
+        <name>Dusan Popovic</name>
+        <age>55</age>
+        <salary>3462.00</salary>
+        <hired>2013-05-02</hired>
+      </employee>
+      <employee>
+        <name>Luka Markovic</name>
+        <age>43</age>
+        <salary>1238.00</salary>
+        <hired>2010-06-25</hired>
+      </employee>
+      <employee>
+        <name>Jovana Pavlovic</name>
+        <age>38</age>
+        <salary>1486.00</salary>
+        <hired>2011-02-15</hired>
+      </employee>
+      <employee>
+        <name>Dusan Kovacevic</name>
+        <age>33</age>
+        <salary>1660.00</salary>
+        <hired>2015-09-06</hired>
+      </employee>
+      <employee>
+        <name>Uros Markovic</name>
+        <age>58</age>
+        <salary>1110.50</salary>
+        <hired>2010-09-21</hired>
+      </employee>
+      <employee>
+        <name>Dusan Markovic</name>
+        <age>32</age>
+        <salary>1327.00</salary>
+        <hired>2021-02-06</hired>
+      </employee>
+      <employee>
+        <name>Jelena Ilic</name>
+        <age>33</age>
+        <salary>1828.00</salary>
+        <hired>2015-05-22</hired>
+      </employee>
+      <employee>
+        <name>Petar Popovic</name>
+        <age>23</age>
+        <salary>1348.00</salary>
+        <hired>2016-03-21</hired>
+      </employee>
+      <employee>
+        <name>Petar Stojanovic</name>
+        <age>62</age>
+        <salary>2099.50</salary>
+        <hired>2017-08-04</hired>
+      </employee>
+      <employee>
+        <name>Jelena Petrovic</name>
+        <age>31</age>
+        <salary>2857.50</salary>
+        <hired>2018-05-26</hired>
+      </employee>
+      <employee>
+        <name>Sara Djordjevic</name>
+        <age>47</age>
+        <salary>1997.50</salary>
+        <hired>2023-01-16</hired>
+      </employee>
+      <employee>
+        <name>Jovana Savic</name>
+        <age>46</age>
+        <salary>1867.50</salary>
+        <hired>2022-09-23</hired>
+      </employee>
+    </team>
+  </department>
+  <department>
+    <name>Sales</name>
+    <floor>6</floor>
+    <team>
+      <name>Sales 1</name>
+      <employee>
+        <name>Ana Pavlovic</name>
+        <age>25</age>
+        <salary>939.50</salary>
+        <hired>2014-12-05</hired>
+      </employee>
+      <employee>
+        <name>Dusan Djordjevic</name>
+        <age>37</age>
+        <salary>3356.00</salary>
+        <hired>2013-02-16</hired>
+      </employee>
+      <employee>
+        <name>Milica Kovacevic</name>
+        <age>58</age>
+        <salary>1373.50</salary>
+        <hired>2024-08-28</hired>
+      </employee>
+      <employee>
+        <name>Katarina Popovic</name>
+        <age>33</age>
+        <salary>1171.50</salary>
+        <hired>2024-02-06</hired>
+      </employee>
+      <employee>
+        <name>Teodora Lukic</name>
+        <age>43</age>
+        <salary>941.50</salary>
+        <hired>2015-04-22</hired>
+      </employee>
+      <employee>
+        <name>Ana Petrovic</name>
+        <age>26</age>
+        <salary>3067.50</salary>
+        <hired>2013-09-04</hired>
+      </employee>
+      <employee>
+        <name>Jelena Markovic</name>
+        <age>54</age>
+        <salary>2962.50</salary>
+        <hired>2014-05-20</hired>
+      </employee>
+      <employee>
+        <name>Ana Kovacevic</name>
+        <age>63</age>
+        <salary>3032.50</salary>
+        <hired>2014-06-08</hired>
+      </employee>
+      <employee>
+        <name>Nikola Djordjevic</name>
+        <age>50</age>
+        <salary>1919.00</salary>
+        <hired>2020-07-11</hired>
+      </employee>
+      <employee>
+        <name>Ivana Savic</name>
+        <age>54</age>
+        <salary>3028.00</salary>
+        <hired>2025-03-28</hired>
+      </employee>
+      <employee>
+        <name>Jovana Petrovic</name>
+        <age>62</age>
+        <salary>1829.50</salary>
+        <hired>2012-08-20</hired>
+      </employee>
+      <employee>
+        <name>Nikola Jovanovic</name>
+        <age>54</age>
+        <salary>1437.00</salary>
+        <hired>2018-10-08</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Sales 2</name>
+      <employee>
+        <name>Katarina Djordjevic</name>
+        <age>61</age>
+        <salary>1923.50</salary>
+        <hired>2012-07-24</hired>
+      </employee>
+      <employee>
+        <name>Nina Kovacevic</name>
+        <age>45</age>
+        <salary>2904.00</salary>
+        <hired>2009-04-03</hired>
+      </employee>
+      <employee>
+        <name>Petar Jovanovic</name>
+        <age>22</age>
+        <salary>1018.50</salary>
+        <hired>2010-09-11</hired>
+      </employee>
+      <employee>
+        <name>Marko Petrovic</name>
+        <age>32</age>
+        <salary>2893.50</salary>
+        <hired>2025-03-03</hired>
+      </employee>
+      <employee>
+        <name>Ana Ilic</name>
+        <age>34</age>
+        <salary>2112.00</salary>
+        <hired>2015-11-02</hired>
+      </employee>
+      <employee>
+        <name>Stefan Djordjevic</name>
+        <age>41</age>
+        <salary>1948.00</salary>
+        <hired>2017-11-01</hired>
+      </employee>
+      <employee>
+        <name>Milica Savic</name>
+        <age>42</age>
+        <salary>3361.00</salary>
+        <hired>2022-12-06</hired>
+      </employee>
+      <employee>
+        <name>Milica Ilic</name>
+        <age>51</age>
+        <salary>2759.00</salary>
+        <hired>2023-09-09</hired>
+      </employee>
+      <employee>
+        <name>Tamara Stojanovic</name>
+        <age>32</age>
+        <salary>2455.00</salary>
+        <hired>2023-03-13</hired>
+      </employee>
+      <employee>
+        <name>Katarina Jovanovic</name>
+        <age>51</age>
+        <salary>907.00</salary>
+        <hired>2012-09-06</hired>
+      </employee>
+      <employee>
+        <name>Luka Stojanovic</name>
+        <age>52</age>
+        <salary>2538.50</salary>
+        <hired>2009-05-22</hired>
+      </employee>
+      <employee>
+        <name>Sara Savic</name>
+        <age>22</age>
+        <salary>1039.00</salary>
+        <hired>2018-10-09</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Sales 3</name>
+      <employee>
+        <name>Nina Jovanovic</name>
+        <age>59</age>
+        <salary>1733.50</salary>
+        <hired>2014-03-17</hired>
+      </employee>
+      <employee>
+        <name>Filip Nikolic</name>
+        <age>61</age>
+        <salary>1812.00</salary>
+        <hired>2022-11-19</hired>
+      </employee>
+      <employee>
+        <name>Dusan Jovanovic</name>
+        <age>32</age>
+        <salary>1625.00</salary>
+        <hired>2023-07-16</hired>
+      </employee>
+      <employee>
+        <name>Ana Jovanovic</name>
+        <age>36</age>
+        <salary>3323.00</salary>
+        <hired>2024-11-10</hired>
+      </employee>
+      <employee>
+        <name>Jelena Kovacevic</name>
+        <age>24</age>
+        <salary>2281.50</salary>
+        <hired>2021-06-23</hired>
+      </employee>
+      <employee>
+        <name>Sara Jovanovic</name>
+        <age>29</age>
+        <salary>2866.50</salary>
+        <hired>2021-04-25</hired>
+      </employee>
+      <employee>
+        <name>Vuk Lukic</name>
+        <age>40</age>
+        <salary>3370.00</salary>
+        <hired>2012-05-14</hired>
+      </employee>
+      <employee>
+        <name>Milica Petrovic</name>
+        <age>31</age>
+        <salary>1091.50</salary>
+        <hired>2018-02-24</hired>
+      </employee>
+      <employee>
+        <name>Sara Popovic</name>
+        <age>57</age>
+        <salary>2629.00</salary>
+        <hired>2023-01-20</hired>
+      </employee>
+      <employee>
+        <name>Petar Markovic</name>
+        <age>57</age>
+        <salary>1914.00</salary>
+        <hired>2021-03-19</hired>
+      </employee>
+      <employee>
+        <name>Nikola Savic</name>
+        <age>58</age>
+        <salary>1421.50</salary>
+        <hired>2023-06-02</hired>
+      </employee>
+      <employee>
+        <name>Milica Jovanovic</name>
+        <age>36</age>
+        <salary>1200.50</salary>
+        <hired>2023-01-03</hired>
+      </employee>
+    </team>
+  </department>
+  <department>
+    <name>Support</name>
+    <floor>2</floor>
+    <team>
+      <name>Support 1</name>
+      <employee>
+        <name>Ana Popovic</name>
+        <age>41</age>
+        <salary>2649.00</salary>
+        <hired>2025-02-22</hired>
+      </employee>
+      <employee>
+        <name>Nina Popovic</name>
+        <age>35</age>
+        <salary>2860.00</salary>
+        <hired>2025-06-29</hired>
+      </employee>
+      <employee>
+        <name>Vuk Jovanovic</name>
+        <age>46</age>
+        <salary>3047.50</salary>
+        <hired>2016-02-16</hired>
+      </employee>
+      <employee>
+        <name>Ivana Djordjevic</name>
+        <age>29</age>
+        <salary>2925.50</salary>
+        <hired>2012-10-05</hired>
+      </employee>
+      <employee>
+        <name>Ivana Nikolic</name>
+        <age>61</age>
+        <salary>3106.50</salary>
+        <hired>2021-12-07</hired>
+      </employee>
+      <employee>
+        <name>Ana Stojanovic</name>
+        <age>62</age>
+        <salary>1707.00</salary>
+        <hired>2014-06-09</hired>
+      </employee>
+      <employee>
+        <name>Sara Petrovic</name>
+        <age>42</age>
+        <salary>1955.00</salary>
+        <hired>2016-11-28</hired>
+      </employee>
+      <employee>
+        <name>Ivana Pavlovic</name>
+        <age>53</age>
+        <salary>1568.00</salary>
+        <hired>2016-10-29</hired>
+      </employee>
+      <employee>
+        <name>Marko Pavlovic</name>
+        <age>57</age>
+        <salary>1604.50</salary>
+        <hired>2024-04-11</hired>
+      </employee>
+      <employee>
+        <name>Milica Djordjevic</name>
+        <age>48</age>
+        <salary>1373.50</salary>
+        <hired>2021-07-26</hired>
+      </employee>
+      <employee>
+        <name>Vuk Popovic</name>
+        <age>25</age>
+        <salary>1495.50</salary>
+        <hired>2025-02-28</hired>
+      </employee>
+      <employee>
+        <name>Tamara Ilic</name>
+        <age>41</age>
+        <salary>2110.50</salary>
+        <hired>2018-06-02</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Support 2</name>
+      <employee>
+        <name>Nina Lukic</name>
+        <age>22</age>
+        <salary>1247.50</salary>
+        <hired>2016-10-15</hired>
+      </employee>
+      <employee>
+        <name>Nina Markovic</name>
+        <age>29</age>
+        <salary>1857.00</salary>
+        <hired>2017-04-11</hired>
+      </employee>
+      <employee>
+        <name>Vuk Pavlovic</name>
+        <age>30</age>
+        <salary>2095.00</salary>
+        <hired>2022-01-09</hired>
+      </employee>
+      <employee>
+        <name>Filip Jovanovic</name>
+        <age>51</age>
+        <salary>2826.50</salary>
+        <hired>2010-07-03</hired>
+      </employee>
+      <employee>
+        <name>Milos Pavlovic</name>
+        <age>24</age>
+        <salary>1560.50</salary>
+        <hired>2011-11-21</hired>
+      </employee>
+      <employee>
+        <name>Filip Savic</name>
+        <age>57</age>
+        <salary>3182.50</salary>
+        <hired>2013-11-11</hired>
+      </employee>
+      <employee>
+        <name>Stefan Nikolic</name>
+        <age>61</age>
+        <salary>1174.00</salary>
+        <hired>2020-03-23</hired>
+      </employee>
+      <employee>
+        <name>Milos Popovic</name>
+        <age>24</age>
+        <salary>1088.00</salary>
+        <hired>2014-01-17</hired>
+      </employee>
+      <employee>
+        <name>Nikola Markovic</name>
+        <age>49</age>
+        <salary>1918.50</salary>
+        <hired>2009-04-10</hired>
+      </employee>
+      <employee>
+        <name>Stefan Popovic</name>
+        <age>36</age>
+        <salary>3373.00</salary>
+        <hired>2018-07-01</hired>
+      </employee>
+      <employee>
+        <name>Teodora Jovanovic</name>
+        <age>22</age>
+        <salary>1356.50</salary>
+        <hired>2014-03-03</hired>
+      </employee>
+      <employee>
+        <name>Jovana Markovic</name>
+        <age>38</age>
+        <salary>2714.00</salary>
+        <hired>2020-03-03</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Support 3</name>
+      <employee>
+        <name>Sara Lukic</name>
+        <age>31</age>
+        <salary>1911.00</salary>
+        <hired>2019-09-27</hired>
+      </employee>
+      <employee>
+        <name>Nina Ilic</name>
+        <age>27</age>
+        <salary>2313.50</salary>
+        <hired>2023-09-15</hired>
+      </employee>
+      <employee>
+        <name>Jovana Nikolic</name>
+        <age>56</age>
+        <salary>3492.00</salary>
+        <hired>2016-06-22</hired>
+      </employee>
+      <employee>
+        <name>Vuk Kovacevic</name>
+        <age>56</age>
+        <salary>910.00</salary>
+        <hired>2017-07-01</hired>
+      </employee>
+      <employee>
+        <name>Marko Kovacevic</name>
+        <age>35</age>
+        <salary>2374.50</salary>
+        <hired>2010-04-16</hired>
+      </employee>
+      <employee>
+        <name>Ivana Jovanovic</name>
+        <age>32</age>
+        <salary>2415.00</salary>
+        <hired>2013-10-01</hired>
+      </employee>
+      <employee>
+        <name>Sara Ilic</name>
+        <age>41</age>
+        <salary>1273.00</salary>
+        <hired>2024-01-25</hired>
+      </employee>
+      <employee>
+        <name>Jelena Stojanovic</name>
+        <age>29</age>
+        <salary>1164.00</salary>
+        <hired>2013-11-01</hired>
+      </employee>
+      <employee>
+        <name>Teodora Stojanovic</name>
+        <age>30</age>
+        <salary>2236.00</salary>
+        <hired>2013-02-13</hired>
+      </employee>
+      <employee>
+        <name>Sara Kovacevic</name>
+        <age>36</age>
+        <salary>2099.50</salary>
+        <hired>2020-01-27</hired>
+      </employee>
+      <employee>
+        <name>Uros Popovic</name>
+        <age>58</age>
+        <salary>1577.00</salary>
+        <hired>2025-04-12</hired>
+      </employee>
+      <employee>
+        <name>Teodora Pavlovic</name>
+        <age>29</age>
+        <salary>1314.50</salary>
+        <hired>2016-02-25</hired>
+      </employee>
+    </team>
+  </department>
+  <department>
+    <name>Finance</name>
+    <floor>5</floor>
+    <team>
+      <name>Finance 1</name>
+      <employee>
+        <name>Luka Petrovic</name>
+        <age>51</age>
+        <salary>3189.00</salary>
+        <hired>2014-03-26</hired>
+      </employee>
+      <employee>
+        <name>Ivana Lukic</name>
+        <age>27</age>
+        <salary>2264.50</salary>
+        <hired>2020-06-09</hired>
+      </employee>
+      <employee>
+        <name>Luka Lukic</name>
+        <age>56</age>
+        <salary>3399.00</salary>
+        <hired>2012-03-17</hired>
+      </employee>
+      <employee>
+        <name>Teodora Popovic</name>
+        <age>24</age>
+        <salary>3386.00</salary>
+        <hired>2020-01-28</hired>
+      </employee>
+      <employee>
+        <name>Sara Stojanovic</name>
+        <age>37</age>
+        <salary>1185.00</salary>
+        <hired>2021-02-03</hired>
+      </employee>
+      <employee>
+        <name>Jelena Lukic</name>
+        <age>28</age>
+        <salary>1058.00</salary>
+        <hired>2020-11-15</hired>
+      </employee>
+      <employee>
+        <name>Filip Markovic</name>
+        <age>60</age>
+        <salary>1391.50</salary>
+        <hired>2015-12-27</hired>
+      </employee>
+      <employee>
+        <name>Ana Nikolic</name>
+        <age>47</age>
+        <salary>1605.00</salary>
+        <hired>2017-08-19</hired>
+      </employee>
+      <employee>
+        <name>Katarina Markovic</name>
+        <age>46</age>
+        <salary>3362.00</salary>
+        <hired>2025-08-07</hired>
+      </employee>
+      <employee>
+        <name>Ana Savic</name>
+        <age>45</age>
+        <salary>3329.00</salary>
+        <hired>2019-12-04</hired>
+      </employee>
+      <employee>
+        <name>Milos Markovic</name>
+        <age>49</age>
+        <salary>1569.50</salary>
+        <hired>2017-02-22</hired>
+      </employee>
+      <employee>
+        <name>Milica Lukic</name>
+        <age>50</age>
+        <salary>1437.50</salary>
+        <hired>2020-05-03</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Finance 2</name>
+      <employee>
+        <name>Filip Pavlovic</name>
+        <age>50</age>
+        <salary>1770.00</salary>
+        <hired>2018-11-25</hired>
+      </employee>
+      <employee>
+        <name>Jelena Djordjevic</name>
+        <age>52</age>
+        <salary>1718.50</salary>
+        <hired>2012-07-05</hired>
+      </employee>
+      <employee>
+        <name>Milos Djordjevic</name>
+        <age>62</age>
+        <salary>3312.50</salary>
+        <hired>2018-06-17</hired>
+      </employee>
+      <employee>
+        <name>Jovana Stojanovic</name>
+        <age>44</age>
+        <salary>2015.00</salary>
+        <hired>2017-12-24</hired>
+      </employee>
+      <employee>
+        <name>Ivana Popovic</name>
+        <age>41</age>
+        <salary>2942.00</salary>
+        <hired>2019-06-13</hired>
+      </employee>
+      <employee>
+        <name>Ana Djordjevic</name>
+        <age>41</age>
+        <salary>1249.50</salary>
+        <hired>2024-05-07</hired>
+      </employee>
+      <employee>
+        <name>Jovana Ilic</name>
+        <age>23</age>
+        <salary>1216.50</salary>
+        <hired>2016-10-05</hired>
+      </employee>
+      <employee>
+        <name>Dusan Ilic</name>
+        <age>45</age>
+        <salary>3382.00</salary>
+        <hired>2016-06-17</hired>
+      </employee>
+      <employee>
+        <name>Katarina Lukic</name>
+        <age>37</age>
+        <salary>2334.00</salary>
+        <hired>2010-07-08</hired>
+      </employee>
+      <employee>
+        <name>Uros Kovacevic</name>
+        <age>57</age>
+        <salary>2722.00</salary>
+        <hired>2015-08-17</hired>
+      </employee>
+      <employee>
+        <name>Jovana Lukic</name>
+        <age>31</age>
+        <salary>915.00</salary>
+        <hired>2020-12-10</hired>
+      </employee>
+      <employee>
+        <name>Nikola Pavlovic</name>
+        <age>22</age>
+        <salary>1443.00</salary>
+        <hired>2014-07-30</hired>
+      </employee>
+    </team>
+    <team>
+      <name>Finance 3</name>
+      <employee>
+        <name>Filip Ilic</name>
+        <age>61</age>
+        <salary>2608.50</salary>
+        <hired>2017-04-15</hired>
+      </employee>
+      <employee>
+        <name>Teodora Petrovic</name>
+        <age>25</age>
+        <salary>1685.50</salary>
+        <hired>2012-01-17</hired>
+      </employee>
+      <employee>
+        <name>Teodora Ilic</name>
+        <age>57</age>
+        <salary>2332.50</salary>
+        <hired>2009-01-02</hired>
+      </employee>
+      <employee>
+        <name>Vuk Ilic</name>
+        <age>42</age>
+        <salary>2617.00</salary>
+        <hired>2022-07-11</hired>
+      </employee>
+      <employee>
+        <name>Uros Savic</name>
+        <age>26</age>
+        <salary>1131.50</salary>
+        <hired>2020-11-11</hired>
+      </employee>
+      <employee>
+        <name>Stefan Petrovic</name>
+        <age>47</age>
+        <salary>3135.50</salary>
+        <hired>2017-09-13</hired>
+      </employee>
+      <employee>
+        <name>Teodora Savic</name>
+        <age>51</age>
+        <salary>1687.00</salary>
+        <hired>2018-12-17</hired>
+      </employee>
+      <employee>
+        <name>Nina Nikolic</name>
+        <age>31</age>
+        <salary>2731.00</salary>
+        <hired>2010-07-15</hired>
+      </employee>
+      <employee>
+        <name>Ivana Markovic</name>
+        <age>54</age>
+        <salary>1617.50</salary>
+        <hired>2020-03-17</hired>
+      </employee>
+      <employee>
+        <name>Petar Nikolic</name>
+        <age>30</age>
+        <salary>2003.00</salary>
+        <hired>2021-11-19</hired>
+      </employee>
+      <employee>
+        <name>Stefan Savic</name>
+        <age>51</age>
+        <salary>1490.50</salary>
+        <hired>2015-07-29</hired>
+      </employee>
+      <employee>
+        <name>Milos Jovanovic</name>
+        <age>28</age>
+        <salary>2729.50</salary>
+        <hired>2016-07-18</hired>
+      </employee>
+    </team>
+  </department>
+</company>

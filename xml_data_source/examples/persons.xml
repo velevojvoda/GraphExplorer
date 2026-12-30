@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Small cyclic graph: persons are referenced by a path. -->
+<com.example.Persons>
+  <Person>
+    <name>Alice</name>
+    <age>25</age>
+    <address>
+      <street>123 Main St</street>
+      <owner>
+        <Person reference="../../../../Person[2]"/>
+      </owner>
+    </address>
+  </Person>
+  <Person>
+    <name>Peter</name>
+    <age>31</age>
+    <address>
+      <street>456 Second St</street>
+      <owner>
+        <Person reference="../../../../Person[1]"/>
+      </owner>
+    </address>
+  </Person>
+</com.example.Persons>
