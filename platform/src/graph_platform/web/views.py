@@ -108,14 +108,27 @@ def _change_queries(request, change, **entered):
     return _redirect_to_page(visualizer_id)
 
 
-def _redirect_to_page(visualizer_id):
+@require_POST
+def run_command(request):
+    """Run a terminal command, then show the page with its output in the terminal."""
+    _terminal().run(request.POST.get("command", ""))
+    return _redirect_to_page(request.POST.get("visualizer", ""), fragment="#command")
+
+
+def _redirect_to_page(visualizer_id, fragment=""):
     """Redirect to the page, so that refreshing it does not repeat the action."""
-    return redirect(f"{reverse('graph_platform:index')}?{urlencode({'visualizer': visualizer_id})}")
+    query = urlencode({"visualizer": visualizer_id})
+    return redirect(f"{reverse('graph_platform:index')}?{query}{fragment}")
 
 
 def _platform():
     """Return the platform created when the server started."""
     return apps.get_app_config("graph_platform").platform
+
+
+def _terminal():
+    """Return the terminal created when the server started."""
+    return apps.get_app_config("graph_platform").terminal
 
 
 def _page(
@@ -153,6 +166,7 @@ def _page(
         "active_workspace": platform.active_workspace,
         "search_text": search_text,
         "filter_text": filter_text,
+        "terminal_history": _terminal().history,
     }
     return render(request, "graph_platform/index.html", context, status=400 if error else 200)
 
